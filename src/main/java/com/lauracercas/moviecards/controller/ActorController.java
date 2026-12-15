@@ -10,11 +10,13 @@ package com.lauracercas.moviecards.controller;
 import com.lauracercas.moviecards.model.Actor;
 //import com.lauracercas.moviecards.model.Movie;
 import com.lauracercas.moviecards.service.actor.ActorService;
+import com.lauracercas.moviecards.util.ActorDateValidator;
 //import com.lauracercas.moviecards.util.Messages;
 //import org.springframework.stereotype.Controller;
 //import org.springframework.ui.Model;
 //import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.InitBinder;
 //import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -25,6 +27,8 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.WebDataBinder;
 
 //@Controller
 @RestController
@@ -33,6 +37,11 @@ public class ActorController {
     //private final ActorService actorService;
     @Autowired
     ActorService actorService;
+
+    @InitBinder("actor")
+    public void initActorBinder(WebDataBinder binder) {
+        binder.addValidators(new ActorDateValidator());
+    }
     
     // @GetMapping("actors")
     // public String getActorsList(Model model) {
@@ -51,7 +60,7 @@ public class ActorController {
     //     return "actors/form";
     // }
     @PostMapping("/actors")
-    public void newActor(@RequestBody Actor actor) {
+    public void newActor(@Validated @RequestBody Actor actor) {
         actorService.save(actor);
     }
 
@@ -72,7 +81,7 @@ public class ActorController {
     // return "actors/form";
     // }
    @PutMapping("/actors")
-    public void saveActor(@RequestBody Actor actor) {
+    public void saveActor(@Validated @RequestBody Actor actor) {
         actorService.save(actor);
     }
 
